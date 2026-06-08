@@ -27,8 +27,9 @@ class _MyAppState extends State<MyApp>{
 
   Future<void> checkLogin() async {
     final prefs = await SharedPreferences.getInstance();
-    isLogin = prefs.getBool('isLogin') ?? false;
+    // CUKUP TAMBAHKAN setState di sini agar perubahan isLogin langsung memicu pembaruan halaman
     setState(() {
+      isLogin = prefs.getBool('isLogin') ?? false;
       isLoading = false;
     });
   }
@@ -54,5 +55,3 @@ class _MyAppState extends State<MyApp>{
     );
   }
 }
-
-
